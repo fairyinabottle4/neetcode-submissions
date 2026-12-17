@@ -1,0 +1,21 @@
+class Solution:
+    def lengthOfLIS(self, nums: List[int]) -> int:
+        
+        cache = [[None] * len(nums)] * len(nums)
+        def helper(i, j):
+            # i is the current index
+            # j is the previous chosen element
+            if i >= len(nums):
+                return 0
+            if cache[i][j] is not None:
+                return cache[i][j]
+            if nums[i] > nums[j] or j == -1:
+                include = 1 + helper(i + 1, i)
+                dontInclude = helper(i + 1, j)
+                res = max(include, dontInclude)
+                cache[i][j] = res
+                return res
+            else: 
+                return helper(i + 1, j)
+        
+        return helper(0, -1)
